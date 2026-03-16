@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOOKMAX BLUEPRINT</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0d0d14;
+    --card: #12121a;
+    --border: #1e1e2e;
+    --red: #e63030;
+    --blue: #2563eb;
+    --blue-bright: #3b82f6;
+    --cyan: #06b6d4;
+    --white: #f0f0f8;
+    --muted: #8888aa;
+    --gold: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── NOISE OVERLAY ─────────────────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999; opacity: .4;
+  }
+
+  /* ── GLOWING LINE DECORATION ───────────── */
+  .glow-line {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    margin: 60px 0;
+    position: relative;
+  }
+  .glow-line::after {
+    content: '';
+    position: absolute; top: -2px; left: 20%; right: 20%; height: 5px;
+    background: var(--blue);
+    filter: blur(8px); border-radius: 50%;
+  }
+
+  /* ── COVER ─────────────────────────────── */
+  .cover {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(230,48,48,.10) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+
+  .cover-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 15vw, 110px);
+    line-height: .92;
+    letter-spacing: .04em;
+    position: relative; z-index: 1;
+  }
+  .cover-title .red { color: var(--red); }
+  .cover-title .blue { color: var(--blue-bright); }
+
+  .cover-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: .08em;
+    margin-top: 20px;
+    position: relative; z-index: 1;
+    border-left: 3px solid var(--blue);
+    padding-left: 14px;
+  }
+
+  .cover-tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 40px;
+    position: relative; z-index: 1;
+  }
+  .cover-tags span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: .15em; text-transform: uppercase;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 14px; border-radius: 100px;
+    background: rgba(255,255,255,.03);
+  }
+
+  /* ── DISCLAIMER ─────────────────────────── */
+  .disclaimer {
+    background: rgba(37,99,235,.07);
+    border: 1px solid rgba(37,99,235,.25);
+    border-left: 3px solid var(--blue);
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0 0 60px;
+  }
+  .disclaimer strong { color: var(--white); font-weight: 600; }
+
+  /* ── TOC ────────────────────────────────── */
+  .toc-wrapper {
+    margin: 0 0 80px;
+  }
+  .toc-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 24px;
+  }
+  .toc-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .toc-item:hover { padding-left: 8px; border-bottom-color: var(--blue); }
+  .toc-item:hover .toc-name { color: var(--white); }
+  .toc-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; color: var(--blue-bright);
+    min-width: 36px;
+  }
+  .toc-chapter {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--muted);
+    min-width: 90px;
+  }
+  .toc-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: rgba(240,240,248,.7);
+    transition: color .2s;
+  }
+
+  /* ── CHAPTER SECTIONS ───────────────────── */
+  .chapter {
+    margin: 0 0 80px;
+    scroll-margin-top: 40px;
+  }
+
+  .chapter-header {
+    margin-bottom: 40px;
+  }
+
+  .chapter-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 8px;
+  }
+
+  .chapter-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 8vw, 60px);
+    line-height: 1;
+    letter-spacing: .04em;
+  }
+  .chapter-title .accent-red { color: var(--red); }
+  .chapter-title .accent-blue { color: var(--blue-bright); }
+
+  .chapter-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--red));
+    border-radius: 2px;
+    margin: 16px 0 0;
+  }
+
+  /* ── BODY TEXT ──────────────────────────── */
+  .body-text {
+    font-size: 15px;
+    color: rgba(240,240,248,.80);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .highlight {
+    color: var(--white);
+    font-weight: 600;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 1px;
+  }
+  .highlight-blue {
+    color: var(--blue-bright);
+    font-weight: 600;
+  }
+  .underline-red {
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-underline-offset: 4px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .underline-blue {
+    text-decoration: underline;
+    text-decoration-color: var(--blue-bright);
+    text-underline-offset: 4px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  /* ── SUBHEADINGS ────────────────────────── */
+  h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px; font-weight: 800;
+    color: var(--white);
+    margin: 36px 0 14px;
+    letter-spacing: .02em;
+  }
+  h3::before {
+    content: '// ';
+    color: var(--blue-bright);
+    font-weight: 400;
+  }
+
+  /* ── CALLOUT BOX ────────────────────────── */
+  .callout {
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin: 28px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .callout-bolt {
+    background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(37,99,235,.04));
+    border: 1px solid rgba(37,99,235,.35);
+    border-left: 4px solid var(--blue-bright);
+  }
+  .callout-tip {
+    background: linear-gradient(135deg, rgba(245,158,11,.10), rgba(245,158,11,.03));
+    border: 1px solid rgba(245,158,11,.30);
+    border-left: 4px solid var(--gold);
+  }
+  .callout::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    filter: blur(40px);
+    pointer-events: none;
+  }
+  .callout-bolt::before { background: rgba(37,99,235,.25); }
+  .callout-tip::before { background: rgba(245,158,11,.20); }
+
+  .callout-icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .callout-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 800;
+    letter-spacing: .15em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .callout-bolt .callout-title { color: var(--blue-bright); }
+  .callout-tip .callout-title { color: var(--gold); }
+
+  .callout-text {
+    font-size: 14px;
+    color: rgba(240,240,248,.85);
+    line-height: 1.7;
+  }
+
+  /* ── BULLET LIST ────────────────────────── */
+  .custom-list {
+    list-style: none;
+    margin: 16px 0 24px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .custom-list li {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 14px; color: rgba(240,240,248,.80);
+    line-height: 1.6;
+  }
+  .custom-list li::before {
+    content: '→';
+    color: var(--blue-bright);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .custom-list.red li::before { color: var(--red); content: '✕'; }
+  .custom-list.check li::before { color: #22c55e; content: '✓'; }
+
+  /* ── STEP CARDS ─────────────────────────── */
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--blue-bright);
+    border-radius: 10px;
+    padding: 24px;
+    margin: 16px 0;
+    position: relative;
+  }
+  .step-num {
+    position: absolute; top: -16px; left: 24px;
+    background: var(--blue-bright);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+  }
+  .step-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 800;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 10px;
+    padding-top: 8px;
+  }
+  .step-card p {
+    font-size: 14px; color: rgba(240,240,248,.80); line-height: 1.7;
+  }
+
+  /* ── PHASE BLOCKS (90 giorni) ───────────── */
+  .phase {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .phase::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--red));
+  }
+  .phase-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: .06em;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .phase-weeks {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 16px;
+  }
+
+  /* ── TABLE ──────────────────────────────── */
+  .data-table {
+    width: 100%; border-collapse: collapse;
+    margin: 20px 0 28px;
+    font-size: 14px;
+  }
+  .data-table th {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--blue-bright);
+    border-bottom: 2px solid var(--blue);
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: rgba(240,240,248,.80);
+    vertical-align: top;
+  }
+  .data-table tr:hover td { background: rgba(37,99,235,.05); }
+
+  /* ── CLOSING ────────────────────────────── */
+  .closing {
+    text-align: center;
+    padding: 60px 0 40px;
+  }
+  .closing-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: .1em;
+    line-height: 1;
+  }
+  .closing-title span { color: var(--red); }
+  .closing-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 16px;
+    font-style: italic;
+  }
+  .closing-cta {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, var(--blue), #1d4ed8);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 800;
+    letter-spacing: .2em; text-transform: uppercase;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 0 30px rgba(37,99,235,.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══════════════════════════════════ -->
+<section class="cover">
+  <div class="cover-eyebrow">La Guida Definitiva alla Trasformazione</div>
+  <div class="cover-title">
+    LOOKMAX<br>
+    <span class="blue">BLUE</span><span class="red">PRINT</span>
+  </div>
+  <div class="cover-subtitle">La Guida Definitiva per Trasformare il Tuo Aspetto</div>
+  <div class="cover-tags">
+    <span>Cura della Pelle</span>
+    <span>Fitness</span>
+    <span>Stile</span>
+    <span>Grooming</span>
+    <span>Mindset</span>
+  </div>
+</section>
+
+<!-- ══ DISCLAIMER ══════════════════════════════ -->
+<div class="disclaimer">
+  <strong>NOTA IMPORTANTE —</strong> Questo ebook ha scopo puramente informativo ed educativo. I consigli contenuti in questa guida non sostituiscono il parere di medici, dermatologi o altri professionisti della salute. Consulta sempre un professionista prima di apportare cambiamenti significativi alla tua routine o dieta. I risultati variano da persona a persona.
+</div>
+
+<!-- ══ TOC ══════════════════════════════════════ -->
+<div class="toc-wrapper">
+  <div class="toc-label">Indice dei Contenuti</div>
+
+  <div class="toc-item"><span class="toc-num">00</span><span class="toc-chapter">Introduzione</span><span class="toc-name">Il Lookmaxing: Cosa È e Perché Funziona</span></div>
+  <div class="toc-item"><span class="toc-num">01</span><span class="toc-chapter">Capitolo 1</span><span class="toc-name">Skincare: La Base di Tutto</span></div>
+  <div class="toc-item"><span class="toc-num">02</span><span class="toc-chapter">Capitolo 2</span><span class="toc-name">Fitness e Body Recomposition</span></div>
+  <div class="toc-item"><span class="toc-num">03</span><span class="toc-chapter">Capitolo 3</span><span class="toc-name">Grooming Maschile Avanzato</span></div>
+  <div class="toc-item"><span class="toc-num">04</span><span class="toc-chapter">Capitolo 4</span><span class="toc-name">Stile e Abbigliamento</span></div>
+  <div class="toc-item"><span class="toc-num">05</span><span class="toc-chapter">Capitolo 5</span><span class="toc-name">Salute e Nutrizione</span></div>
+  <div class="toc-item"><span class="toc-num">06</span><span class="toc-chapter">Capitolo 6</span><span class="toc-name">Sonno e Recupero</span></div>
+  <div class="toc-item"><span class="toc-num">07</span><span class="toc-chapter">Capitolo 7</span><span class="toc-name">Mindset e Presenza</span></div>
+  <div class="toc-item"><span class="toc-num">08</span><span class="toc-chapter">Capitolo 8</span><span class="toc-name">Il Tuo Piano d'Azione: 90 Giorni</span></div>
+</div>
+
+<div class="glow-line"></div>
+
+<!-- ══ INTRO ════════════════════════════════════ -->
+<section class="chapter" id="intro">
+  <div class="chapter-header">
+    <div class="chapter-label">Introduzione</div>
+    <div class="chapter-title">Il Lookmaxing:<br><span class="accent-blue">Cosa È</span> e<br><span class="accent-red">Perché Funziona</span></div>
+    <div class="chapter-divider"></div>
+  </div>
+
+  <p class="body-text">
+    Il lookmaxing è la <span class="highlight">pratica sistematica</span> di ottimizzare il proprio aspetto fisico al massimo del potenziale genetico. Non si tratta di chirurgia o scorciatoie — si tratta di padroneggiare ogni variabile che puoi controllare: la tua pelle, il tuo corpo, il tuo stile, la tua igiene e la tua presenza.
+  </p>
+  <p class="body-text">
+    La verità che pochi ti dicono: la maggior parte delle persone opera al <span class="underline-red">40-50% del loro potenziale estetico</span>. Questo significa che attraverso abitudini corrette, conoscenza e costanza, puoi letteralmente trasformarti in una versione superiore di te stesso senza toccare un bisturi.
+  </p>
+
+  <div class="callout callout-bolt">
+    <span class="callout-icon">⚡</span>
+    <div class="callout-title">La Regola dell'80/20 del Lookmaxing</div>
+    <p class="callout-text">L'80% dei risultati estetici proviene dal 20% delle abitudini corrette: skincare di base, allenamento regolare, buon sonno e abbigliamento adatto. Prima di complicare tutto, padroneggia le fondamenta.</p>
+  </div>
+
+  <h3>Perché il Lookmaxing È Importante</h3>
+  <p class="body-text">
+    La ricerca scientifica è chiara: <span class="underline-blue">l'aspetto fisico influenza le opportunità sociali, professionali e romantiche</span>. Non si tratta di superficialità — si tratta di capire la realtà e usarla a tuo vantaggio. Un aspetto curato comunica disciplina, salute e rispetto per se stessi.
+  </p>
+  <p class="body-text">
+    Questa guida ti darà gli strumenti concreti per migliorare ogni aspetto del tuo fisico in modo sostenibile e basato sulle evidenze scientifiche. Niente diete lampo, niente trucchi. Solo sistema.
+  </p>
+
+  <div class="callout callout-tip">
+    <span class="callout-icon">💡</span>
+    <div class="callout-title">Pro Tip</div>
+    <p class="callout-text">Fotografati oggi, di fronte e di profilo, in buona luce. Riguardale tra 90 giorni dopo aver applicato questa guida. Il confronto fotografico è il modo più potente per vedere i progressi reali.</p>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ══ CAP 1 ════════════════════════════════════ -->
+<section class="chapter" id="cap1">
+  <div class="chapter-header">
+    <div class="chapter-label">Capitolo 01</div>
+    <div class="chapter-title">Skincare:<br><span class="accent-red">La Base</span> di Tutto</div>
+    <div class="chapter-divider"></div>
+  </div>
+
+  <p class="body-text">
+    La pelle è il tuo organo più visibile. Una buona skincare può farti sembrare anni più giovane, più sano e più attraente. La bella notizia: <span class="highlight">non serve spendere fortune</span>. Serve costanza e i prodotti giusti.
+  </p>
+
+  <h3>Comprendere il Tuo Tipo di Pelle</h3>
+  <p class="body-text">Lava il viso con un detergente delicato, asciugalo e aspetta 1 ora senza applicare nulla. Poi osserva:</p>
+  <ul class="custom-list">
+    <li><strong>Pelle Normale:</strong> nessuna lucidità eccessiva, nessuna secchezza</li>
+    <li><strong>Pelle Grassa:</strong> lucida su tutta la fronte, naso e mento (zona T)</li>
+    <li><strong>Pelle Secca:</strong> tensione, possibile desquamazione, pori invisibili</li>
+    <li><strong>Pelle Mista:</strong> zona T grassa, guance normali o secche</li>
+    <li><strong>Pelle Sensibile:</strong> rossori, irritazioni frequenti, reattiva ai prodotti</li>
+  </ul>
+
+  <h3>La Routine Base: I 3 Pilastri</h3>
+  <p class="body-text">Indipendentemente dal tipo di pelle, ogni uomo ha bisogno di tre step fondamentali mattina e sera:</p>
+
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-card-title">⚡ Step 1 — Detergente</div>
+    <p>Lava il viso due volte al giorno: mattina e sera. Usa un detergente delicato, senza alcol e senza profumi. Il detergente rimuove sebo, cellule morte e impurità. Non usare mai il sapone del corpo sul viso.</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-card-title">⚡ Step 2 — Idratante</div>
+    <p>L'idratante è obbligatorio per tutti i tipi di pelle, inclusa quella grassa. Una pelle ben idratata produce meno sebo, appare più compatta e regge meglio agli stress ambientali. Usa un idratante leggero con SPF 30+ al mattino.</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <div class="step-card-title">⚡ Step 3 — SPF</div>
+    <p>La protezione solare è il singolo prodotto anti-aging più efficace al mondo. I raggi UV sono la causa principale del fotoinvecchiamento: rughe, macchie, perdita di elasticità. Applica SPF 30-50 ogni mattina, anche d'inverno.</p>
+  </div>
+
+  <h3>Ingredienti che Funzionano (Evidence-Based)</h3>
+  <ul class="custom-list">
+    <li><span class="underline-blue">Retinolo / Retinal:</span> il gold standard anti-aging e anti-acne</li>
+    <li><span class="underline-blue">Niacinamide (5-10%):</span> riduce pori dilatati, iperpigmentazione e sebo</li>
+    <li><span class="underline-blue">Vitamina C (10-20%):</span> antiossidante, uniforma il tono, schiarisce le macchie</li>
+    <li><span class="underline-blue">AHA/BHA:</span> esfolianti chimici per pelle più liscia</li>
+    <li><span class="underline-blue">Acido Ialuronico:</span> idratazione in profondità, effetto rimpolpante</li>
+    <li><span class="underline-blue">Ceramidi:</span> ripristinano la barriera cutanea, essenziali per pelle sensibile</li>
+  </ul>
+
+  <div class="callout callout-tip">
+    <span class="callout-icon">💡</span>
+    <div class="callout-title">Pro Tip</div>
+    <p class="callout-text">Non usare retinolo e vitamina C nella stessa routine: si inattivano. Vitamina C al mattino (con SPF), retinolo la sera. Inizia il retinolo 2 volte a settimana e aumenta gradualmente.</p>
+  </div>
+
+  <h3>Problemi Comuni e Soluzioni</h3>
+  <ul class="custom-list">
+    <li><strong>Acne lieve:</strong> routine base + niacinamide + acido salicilico 2%</li>
+    <li><strong>Acne moderata:</strong> aggiungi benzoile perossido 2.5-5% e valuta il retinolo</li>
+    <li><strong>Acne severa:</strong> consulta un dermatologo. Potrebbe servire una terapia orale</li>
+    <li><strong>Macchie scure post-acne:</strong> vitamina C + niacinamide + SPF religioso. Ci vogliono 8-12 settimane di costanza.</li>
+  </ul>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ══ CAP 2 ════════════════════════════════════ -->
+<section class="chapter" id="cap2">
+  <div class="chapter-header">
+    <div class="chapter-label">Capitolo 02</div>
+    <div class="chapter-title">Fitness e<br><span class="accent-blue">Body</span> <span class="accent-red">Recomposition</span></div>
+    <div class="chapter-divider"></div>
+  </div>
+
+  <p class="body-text">
+    Il fisico è probabilmente il fattore più impattante nel lookmaxing. Un corpo allenato non solo è più attraente — <span class="highlight">comunica salute, disciplina e competenza</span>. La scienza è chiara: la muscolatura aumenta la percezione di status e attrattività.
+  </p>
+
+  <h3>L'Obiettivo Principale: Il Look da 'Fitness Model'</h3>
+  <p class="body-text">
+    Il fisico più apprezzato esteticamente non è quello del bodybuilder massivo. È il fisico con <span class="underline-red">spalle larghe, vita stretta, addome visibile e gambe proporzionate</span>. Questo si ottiene con una percentuale di grasso corporeo tra l'8-12% e una muscolatura ben sviluppata nelle zone chiave.
+  </p>
+
+  <div class="callout callout-bolt">
+    <span class="callout-icon">⚡</span>
+    <div class="callout-title">La Triade del Lookmaxing Fisico</div>
+    <p class="callout-text">1) Sviluppa spalle, schiena (trapezi) e torace per creare larghezza. 2) Porta la percentuale di grasso tra il 10-15% per definizione. 3) Allena il collo — un collo robusto migliora drasticamente il profilo e la presenza fisica.</p>
+  </div>
+
+  <h3>Struttura dell'Allenamento Ottimale</h3>
+  <p class="body-text">Per la maggior parte degli uomini, 3-4 sessioni settimanali di allenamento con i pesi sono ottimali:</p>
+
+  <table class="data-table">
+    <thead><tr><th>Giorno</th><th>Focus</th><th>Muscoli</th></tr></thead>
+    <tbody>
+      <tr><td>Giorno 1</td><td><span class="highlight-blue">Push</span></td><td>Petto, spalle anteriori, tricipiti</td></tr>
+      <tr><td>Giorno 2</td><td><span class="highlight-blue">Pull</span></td><td>Schiena, spalle posteriori, bicipiti</td></tr>
+      <tr><td>Giorno 3</td><td><span class="highlight-blue">Legs</span></td><td>Quadricipiti, femorali, polpacci</td></tr>
+      <tr><td>Giorno 4 (opt.)</td><td><span class="highlight-blue">Upper</span></td><td>Tutto busto con volumi ridotti</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Gli Esercizi Fondamentali</h3>
+  <ul class="custom-list">
+    <li><strong>Panca Piana</strong> — Sviluppo petto e spalle anteriori</li>
+    <li><strong>Trazioni / Lat Machine</strong> — Larghezza schiena, spalle posteriori</li>
+    <li><strong>Lento Avanti con manubri</strong> — Spalle tonde e larghe</li>
+    <li><strong>Stacco da Terra</strong> — Forza globale, glutei e femorali</li>
+    <li><strong>Face Pulls</strong> — Salute delle spalle e rotatori</li>
+    <li><strong>Alzate Laterali</strong> — Il segreto per le spalle larghe</li>
+    <li><strong>Shrug</strong> — Sviluppo trapezi per presenza fisica immediata</li>
+  </ul>
+
+  <div class="callout callout-tip">
+    <span class="callout-icon">💡</span>
+    <div class="callout-title">Pro Tip</div>
+    <p class="callout-text">Gli alzate laterali sono sottovalutatissimi. Tre set da 15-20 ripetizioni leggeri a ogni allenamento, eseguiti lentamente, trasformano le spalle in 3-4 mesi. Niente crea una silhouette più imponente delle spalle larghe.</p>
+  </div>
+
+  <h3>Nutrizione per il Lookmaxing Fisico</h3>
+  <ul class="custom-list">
+    <li><span class="underline-blue">Proteine:</span> 1.6-2.2g per kg di peso corporeo al giorno — priorità assoluta</li>
+    <li><span class="underline-blue">Calorie:</span> surplus leggero (+200-300 kcal) per crescita muscolare, deficit per dimagrimento</li>
+    <li><span class="underline-blue">Creatina monoidrato:</span> 3-5g al giorno — l'unico integratore con prove solide per la forza</li>
+    <li><span class="underline-blue">Idratazione:</span> 35ml di acqua per kg corporeo — impatta pelle, performance e recupero</li>
+  </ul>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ══ CAP 3 ════════════════════════════════════ -->
+<section class="chapter" id="cap3">
+  <div class="chapter-header">
+    <div class="chapter-label">Capitolo 03</div>
+    <div class="chapter-title">Grooming<br><span class="accent-red">Maschile</span> <span class="accent-blue">Avanzato</span></div>
+    <div class="chapter-divider"></div>
+  </div>
+
+  <p class="body-text">
+    Il grooming è la cura dettagliata di capelli, barba, sopracciglia e igiene corporea. Spesso è il fattore con il <span class="highlight">più alto rapporto impatto/sforzo</span>: piccole modifiche producono risultati visibili immediatamente.
+  </p>
+
+  <h3>I Capelli: Il Tuo Coronamento</h3>
+  <ul class="custom-list">
+    <li>Taglio ogni <span class="underline-red">3-4 settimane</span> per mantenere la forma</li>
+    <li>Trova un barbiere di fiducia e porta foto di riferimento, non descrivere a parole</li>
+    <li>Il taglio giusto valorizza la forma del viso: studia quale si adatta alla tua struttura</li>
+    <li>Usa lo shampoo solo 2-3 volte a settimana: il lavaggio quotidiano rimuove gli oli naturali</li>
+    <li>Conditioner sempre dopo lo shampoo per capelli idratati e lucidi</li>
+  </ul>
+
+  <div class="callout callout-bolt">
+    <span class="callout-icon">⚡</span>
+    <div class="callout-title">Come Scegliere il Taglio in Base alla Forma del Viso</div>
+    <p class="callout-text">Viso ovale: qualsiasi taglio funziona. Viso quadrato: evita righe laterali nette, meglio texture naturali. Viso rotondo: aggiungi volume in alto, evita tagli corti ai lati. Viso lungo: evita volume eccessivo in cima, prova tagli con lunghezza media.</p>
+  </div>
+
+  <h3>La Barba: Curata o Rasata, Mai di Mezzo</h3>
+  <ul class="custom-list">
+    <li>Se tieni la barba: contorno nitido, definito con rasoio ogni 2-3 giorni</li>
+    <li>Usa l'olio da barba: ammorbidisce, nutre e dà lucentezza professionale</li>
+    <li>Il contorno della barba deve essere simmetrico — usa uno specchio ingranditore</li>
+    <li>Rimuovi i peli del collo: la linea di confine è 2 dita sopra il pomo d'Adamo</li>
+    <li>Se non riesci a fare crescere una barba uniforme, rasati — è sempre la scelta più pulita</li>
+  </ul>
+
+  <h3>Le Sopracciglia: Dettaglio che Cambia Tutto</h3>
+  <ul class="custom-list">
+    <li>Rimuovi i peli tra le sopracciglia (monociglio)</li>
+    <li>Rimuovi i peli visibilmente fuori dalla linea naturale</li>
+    <li>Usa uno spazzolino mascara trasparente per pettinarle nella direzione giusta</li>
+    <li>Niente over-plucking: le sopracciglia maschili devono rimanere spesse e naturali</li>
+  </ul>
+
+  <h3>Igiene Avanzata</h3>
+  <ul class="custom-list">
+    <li><strong>Denti:</strong> elettrospazzolino + filo interdentale quotidiano + collutorio</li>
+    <li><strong>Corpo:</strong> doccia quotidiana, deodorante antitraspirante, cambia biancheria ogni giorno</li>
+    <li><strong>Mani e unghie:</strong> tieni le unghie corte e pulite — sono sempre visibili</li>
+    <li><strong>Profumo:</strong> scegli 1-2 profumi di qualità adatti alla stagione, non esagerare</li>
+  </ul>
+
+  <div class="callout callout-tip">
+    <span class="callout-icon">💡</span>
+    <div class="callout-title">Pro Tip</div>
+    <p class="callout-text">Investi in uno sbiancamento professionale dei denti dal dentista una volta l'anno. È uno degli interventi con il miglior rapporto costo/beneficio estetico disponibile.</p>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ══ CAP 4 ════════════════════════════════════ -->
+<section class="chapter" id="cap4">
+  <div class="chapter-header">
+    <div class="chapter-label">Capitolo 04</div>
+    <div class="chapter-title">Stile e<br><span class="accent-blue">Abbigliamento</span></div>
+    <div class="chapter-divider"></div>
+  </div>
+
+  <p class="body-text">
+    Il vestirsi bene è un'abilità che si impara. Non serve un guardaroba infinito o spendere migliaia di euro — serve capire come funziona il <span class="highlight">fit, i colori</span> e come costruire un guardaroba capsule efficace.
+  </p>
+
+  <h3>La Regola Numero Uno: il Fit</h3>
+  <p class="body-text">Il fit (la vestibilità) è il <span class="underline-red">90% dello stile</span>. Un capo economico che veste bene supera sempre un capo costoso che veste male:</p>
+  <ul class="custom-list">
+    <li>Spalle della giacca o camicia: cuciture esattamente sulle spalle, non oltre</li>
+    <li>Torace: nessuna piega di tensione quando abbottonato</li>
+    <li>Lunghezza pantaloni: leggero break sul piede, non devono trascinare</li>
+    <li>Vita pantaloni: siede comodamente senza cintura, non scivola</li>
+    <li>Manica camicia: 1-1.5 cm di polsino deve emergere dalla giacca</li>
+  </ul>
+
+  <div class="callout callout-bolt">
+    <span class="callout-icon">⚡</span>
+    <div class="callout-title">Il Sarto è il Tuo Migliore Amico</div>
+    <p class="callout-text">Un pantalone da 30 euro fatto adattare da un sarto (costo: 10-15 euro) batte un pantalone da 150 euro fuori misura. Impara a usare i sarti locali — è la scorciatoia più economica per sembrare sempre impeccabile.</p>
+  </div>
+
+  <h3>I Colori: Come Non Sbagliare</h3>
+  <ul class="custom-list">
+    <li><span class="underline-blue">Neutri base:</span> bianco, nero, navy, grigio, beige, marrone cioccolato</li>
+    <li><span class="underline-blue">Accent:</span> aggiungi 1-2 colori per personalità: blu elettrico, verde oliva, bordeaux</li>
+    <li>Evita pattern complessi finché non padroneggi i solidi</li>
+    <li>Abbina colori simili per tono (monocromatico) per look sofisticati e facili</li>
+  </ul>
+
+  <h3>Il Guardaroba Capsule Maschile</h3>
+  <ul class="custom-list check">
+    <li>5 magliette basic bianche/nere/grigie in cotone pesante</li>
+    <li>2 camicie in Oxford button-down (bianca e azzurra)</li>
+    <li>2 pantaloni chino (beige e navy)</li>
+    <li>1 paio di jeans blu scuri straight fit</li>
+    <li>1 blazer navy in lana/cotone</li>
+    <li>1 felpa grigia in cotone francese</li>
+    <li>Sneaker bianche pulite + scarpe derby marroni</li>
+  </ul>
+
+  <div class="callout callout-tip">
+    <span class="callout-icon">💡</span>
+    <div class="callout-title">Pro Tip</div>
+    <p class="callout-text">Acquista meno, acquista meglio. Una maglietta bianca da 40 euro in cotone pesante pima o supima dura anni e cade perfettamente. Cinque magliette da 8 euro si deformano dopo 10 lavaggi.</p>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ══ CAP 5 ════════════════════════════════════ -->
+<section class="chapter" id="cap5">
+  <div class="chapter-header">
+    <div class="chapter-label">Capitolo 05</div>
+    <div class="chapter-title">Salute e<br><span class="accent-red">Nutrizione</span></div>
+    <div class="chapter-divider"></div>
+  </div>
+
+  <p class="body-text">
+    Quello che metti nel tuo corpo si riflette direttamente sul tuo aspetto. La pelle, i capelli, la composizione corporea e i livelli energetici <span class="highlight">dipendono in modo significativo dalla qualità della tua alimentazione</span>.
+  </p>
+
+  <h3>I Principi Fondamentali</h3>
+  <ul class="custom-list">
+    <li><strong>Proteine:</strong> priorità assoluta — costruiscono muscoli, capelli, pelle e unghie</li>
+    <li><strong>Minimo ultraprocessato:</strong> merendine, fast food, bibite zuccherate peggiorano pelle e composizione corporea</li>
+    <li><strong>Verdure ad ogni pasto:</strong> micronutrienti, fibre e antiossidanti per pelle luminosa</li>
+    <li><strong>Grassi buoni:</strong> olio d'oliva, avocado, noci, salmone — fondamentali per ormoni e pelle</li>
+    <li><strong>Acqua:</strong> 2.5-3.5 litri al giorno — l'idratazione è visibile sulla pelle</li>
+  </ul>
+
+  <div class="callout callout-bolt">
+    <span class="callout-icon">⚡</span>
+    <div class="callout-title">I Superfoods del Lookmaxer</div>
+    <p class="callout-text">Salmone (omega-3 per pelle e capelli), uova (proteine complete + biotina), mirtilli (antiossidanti anti-aging), avocado (grassi sani + vitamina E), spinaci (ferro + vitamina C), noci (zinco per testosterone e pelle).</p>
+  </div>
+
+  <h3>Integratori che Vale la Pena Considerare</h3>
+  <ul class="custom-list">
+    <li><span class="underline-blue">Vitamina D3 (2000-4000 UI):</span> carenza diffusissima, impatta umore, testosterone e pelle</li>
+    <li><span class="underline-blue">Zinco (15-25mg):</span> cruciale per testosterone, guarigione acne e crescita capelli</li>
+    <li><span class="underline-blue">Omega-3 (1-2g EPA+DHA):</span> anti-infiammatorio, pelle idratata, salute cardiovascolare</li>
+    <li><span class="underline-blue">Creatina (3-5g):</span> performance atletica e crescita muscolare — il più testato in assoluto</li>
+    <li><span class="underline-blue">Magnesio (300-400mg):</span> prima di dormire: sonno, recupero e regolazione ormonale</li>
+  </ul>
+
+  <h3>Cosa Evitare</h3>
+  <ul class="custom-list red">
+    <li><strong>Alcol:</strong> uno dei peggiori nemici della pelle — disidratazione, rossori, invecchiamento</li>
+    <li><strong>Fumo:</strong> principale causa di invecchiamento precoce, cattivo odore, denti gialli</li>
+    <li><strong>Zuccheri raffinati:</strong> glicazione delle fibre di collagene = rughe precoci</li>
+    <li><strong>Sale in eccesso:</strong> ritenzione idrica, occhiaie, viso gonfio</li>
+  </ul>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ══ CAP 6 ════════════════════════════════════ -->
+<section class="chapter" id="cap6">
+  <div class="chapter-header">
+    <div class="chapter-label">Capitolo 06</div>
+    <div class="chapter-title">Sonno e<br><span class="accent-blue">Recupero</span></div>
+    <div class="chapter-divider"></div>
+  </div>
+
+  <p class="body-text">
+    Il sonno non è un bonus — è una <span class="highlight">necessità biologica</span> che impatta ogni aspetto del tuo aspetto fisico. Durante il sonno profondo il corpo ripara i tessuti, produce testosterone e ormone della crescita, e la rigenerazione cutanea è al massimo.
+  </p>
+
+  <h3>L'Impatto del Sonno sul Lookmaxing</h3>
+  <ul class="custom-list">
+    <li><strong>Pelle:</strong> il rinnovamento cellulare avviene principalmente di notte</li>
+    <li><strong>Testosterone:</strong> dormire meno di 5 ore riduce i livelli del 10-15%</li>
+    <li><strong>Occhiaie e gonfiore:</strong> causate da privazione del sonno — nessuna crema le nasconde davvero</li>
+    <li><strong>Peso corporeo:</strong> il sonno regola grelina e leptina, ormoni della fame</li>
+    <li><strong>Performance atletica:</strong> il recupero muscolare dipende dal sonno profondo</li>
+  </ul>
+
+  <div class="callout callout-bolt">
+    <span class="callout-icon">⚡</span>
+    <div class="callout-title">L'Obiettivo Minimo</div>
+    <p class="callout-text"><span style="color:var(--white);font-weight:700;">7-9 ore di sonno per notte.</span> Non è negoziabile. Nessun integratore, nessuna skincare e nessun allenamento può compensare un sonno cronicamente insufficiente.</p>
+  </div>
+
+  <h3>Igiene del Sonno</h3>
+  <ul class="custom-list">
+    <li><strong>Orario consistente:</strong> coricati e alzati alla stessa ora anche nel weekend</li>
+    <li><strong>Temperatura:</strong> 18-20°C è ottimale per il sonno</li>
+    <li><strong>Oscurità totale:</strong> blackout curtains o mascherina — la luce disturba la melatonina</li>
+    <li><strong>No schermi:</strong> 30-60 minuti prima di dormire: la luce blu inibisce la melatonina</li>
+    <li><strong>Cuscino per la pelle:</strong> federa in seta o raso riduce le rughe da pressione</li>
+  </ul>
+
+  <div class="callout callout-tip">
+    <span class="callout-icon">💡</span>
+    <div class="callout-title">Pro Tip</div>
+    <p class="callout-text">Usa un umidificatore nella stanza da letto durante l'inverno. L'aria secca disidrata la pelle durante le ore notturne, rendendo inefficaci anche le migliori creme idratanti.</p>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ══ CAP 7 ════════════════════════════════════ -->
+<section class="chapter" id="cap7">
+  <div class="chapter-header">
+    <div class="chapter-label">Capitolo 07</div>
+    <div class="chapter-title">Mindset e<br><span class="accent-red">Presenza</span></div>
+    <div class="chapter-divider"></div>
+  </div>
+
+  <p class="body-text">
+    Il lookmaxing fisico senza il corretto mindset produce risultati dimezzati. La postura, il linguaggio del corpo, la sicurezza e la presenza <span class="highlight">amplificano esponenzialmente ogni miglioramento fisico</span>.
+  </p>
+
+  <h3>La Postura: Immediata e Gratis</h3>
+  <p class="body-text">La postura è il miglioramento estetico più rapido disponibile — e costa zero. Una postura eretta fa sembrare più alti, più magri, più sicuri e più dominanti. Il passaggio da postura curva a eretta può cambiare la percezione di altezza di <span class="underline-red">3-5 cm</span>.</p>
+
+  <ul class="custom-list">
+    <li>Immagina un filo che ti tira verso l'alto dalla sommità del cranio</li>
+    <li>Spalle indietro e in basso — non alzate verso le orecchie</li>
+    <li>Petto leggermente in avanti, non affossato</li>
+    <li>Collo lungo e neutro — non proteso in avanti</li>
+    <li>Rinforza con esercizi: face pulls, retrazioni scapolari, chin tucks quotidiani</li>
+  </ul>
+
+  <div class="callout callout-bolt">
+    <span class="callout-icon">⚡</span>
+    <div class="callout-title">L'Effetto Alone della Postura</div>
+    <p class="callout-text">La ricerca mostra che le persone con postura eretta vengono percepite come più competenti, sane e attraenti. La postura influenza anche il tuo stato interno: tenersi dritti aumenta i livelli di testosterone e riduce il cortisolo.</p>
+  </div>
+
+  <h3>Linguaggio del Corpo</h3>
+  <ul class="custom-list">
+    <li><strong>Contatto visivo:</strong> tienilo nelle conversazioni — comunica sicurezza</li>
+    <li><strong>Occupi spazio:</strong> non restringerti — allarga le spalle, stai comodo</li>
+    <li><strong>Movimenti lenti e deliberati:</strong> la lentezza comunica sicurezza, la fretta nervosismo</li>
+    <li><strong>Sorriso calibrato:</strong> sorridi in modo naturale, non forzato o eccessivo</li>
+  </ul>
+
+  <h3>L'Identità del Lookmaxer</h3>
+  <ul class="custom-list">
+    <li>Sostituisci 'devo allenarmi' con '<span class="underline-blue">mi alleno — è quello che faccio</span>'</li>
+    <li>Costruisci sistemi, non obiettivi: l'obiettivo è avere il fisico, il sistema è allenarsi 4 volte a settimana</li>
+    <li>Misura i progressi ogni 30 giorni — la motivazione segue i risultati visibili</li>
+    <li>Circondati di persone che ti spingono a migliorare</li>
+  </ul>
+
+  <div class="callout callout-tip">
+    <span class="callout-icon">💡</span>
+    <div class="callout-title">Pro Tip</div>
+    <p class="callout-text">Inizia ogni mattina con 2 minuti davanti allo specchio in postura perfetta. Non è vanità — è programmazione neurologica. Il tuo cervello si abitua a vedersi così, e inizia a sentirsi così.</p>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ══ CAP 8 ════════════════════════════════════ -->
+<section class="chapter" id="cap8">
+  <div class="chapter-header">
+    <div class="chapter-label">Capitolo 08</div>
+    <div class="chapter-title">Il Tuo Piano<br>d'Azione:<br><span class="accent-red">90</span> <span class="accent-blue">Giorni</span></div>
+    <div class="chapter-divider"></div>
+  </div>
+
+  <p class="body-text">
+    La conoscenza senza azione vale zero. Questo piano ti guida nelle prime <span class="highlight">12 settimane di trasformazione</span>. Inizia dal primo blocco, padroneggialo, poi aggiungi il successivo.
+  </p>
+
+  <div class="phase">
+    <div class="phase-weeks">Settimane 1–3</div>
+    <div class="phase-label">⚡ Le Fondamenta</div>
+    <div class="callout callout-bolt" style="margin:0 0 16px;">
+      <div class="callout-title">Focus: Routine e Abitudini Base</div>
+      <p class="callout-text">In queste prime settimane NON ottimizzare — istituzionalizza. L'obiettivo è costruire le abitudini automatiche su cui costruire tutto il resto.</p>
+    </div>
+    <ul class="custom-list">
+      <li><strong>Skincare:</strong> detergente + idratante + SPF mattina, detergente + idratante sera</li>
+      <li><strong>Allenamento:</strong> 3 sessioni con i pesi a settimana — non di più, non di meno</li>
+      <li><strong>Nutrizione:</strong> traccia le proteine, raggiungi 1.6g/kg al giorno</li>
+      <li><strong>Sonno:</strong> coricati alla stessa ora 7 giorni su 7 per 3 settimane</li>
+      <li><strong>Grooming:</strong> fissa appuntamento dal barbiere, acquista prodotti base</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-weeks">Settimane 4–6</div>
+    <div class="phase-label">🔧 L'Ottimizzazione</div>
+    <ul class="custom-list">
+      <li><strong>Skincare:</strong> aggiungi niacinamide la sera + valuta vitamina C al mattino</li>
+      <li><strong>Allenamento:</strong> aumenta il volume del 10-15%, inizia il cardio 2x/settimana</li>
+      <li><strong>Stile:</strong> fai un audit del guardaroba, elimina ciò che non veste bene</li>
+      <li><strong>Sonno:</strong> ottimizza l'ambiente (temperatura, oscurità, umidità)</li>
+      <li><strong>Supplementi:</strong> inizia con vitamina D3 e zinco</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-weeks">Settimane 7–9</div>
+    <div class="phase-label">🚀 L'Accelerazione</div>
+    <ul class="custom-list">
+      <li><strong>Skincare:</strong> introduci il retinolo (2x/settimana) e l'esfoliazione chimica</li>
+      <li><strong>Allenamento:</strong> 4 sessioni settimanali, focus su alzate laterali e trapezi</li>
+      <li><strong>Stile:</strong> acquista 2-3 pezzi chiave del guardaroba capsule</li>
+      <li><strong>Postura:</strong> esercizi di postura quotidiani, 5-10 minuti</li>
+      <li><strong>Supplementi:</strong> aggiungi omega-3 e creatina</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-weeks">Settimane 10–12</div>
+    <div class="phase-label">🏆 Il Consolidamento</div>
+    <ul class="custom-list">
+      <li><strong>Skincare:</strong> rivedi la tua routine: cosa funziona? Cosa eliminare?</li>
+      <li><strong>Allenamento:</strong> prova un programma strutturato se non ne hai già uno</li>
+      <li><strong>Grooming avanzato:</strong> considera la pulizia dei denti professionale</li>
+      <li><strong>Fotografati:</strong> confronta con le foto di inizio e celebra i progressi</li>
+      <li><strong>Pianifica:</strong> i prossimi 90 giorni con obiettivi più ambiziosi</li>
+    </ul>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ══ CLOSING ═══════════════════════════════════ -->
+<div class="closing">
+  <div class="closing-title">LOOKMAX<br><span>BLUEPRINT</span></div>
+  <div class="closing-sub">
+    Ricorda: il lookmaxing è un viaggio, non una destinazione.<br>
+    Ogni piccolo passo costante ti porta verso la versione migliore di te stesso.
+  </div>
+  <div style="margin-top:20px; font-family:'Montserrat',sans-serif; font-size:12px; color:var(--muted);">
+    La tua trasformazione inizia oggi.
+  </div>
+</div>
+
+</body>
+</html>
